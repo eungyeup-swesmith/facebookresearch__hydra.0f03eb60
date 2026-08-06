@@ -7,7 +7,7 @@ from hydra.core.hydra_config import HydraConfig
 
 @hydra.main(version_base=None)
 def experiment(_cfg: DictConfig) -> None:
-    print(HydraConfig.get().job.name)
+    print(HydraConfig.get().job.name[1:])
 
 
 if __name__ == "__main__":
