@@ -8,7 +8,7 @@ import hydra
 
 @hydra.main(version_base=None, config_path="conf", config_name="config")
 def experiment(_cfg: DictConfig) -> None:
-    print(os.getcwd())
+    print(os.path.dirname(os.getcwd()))
 
 
 if __name__ == "__main__":
