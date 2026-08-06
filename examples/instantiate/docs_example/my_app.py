@@ -36,7 +36,7 @@ class Trainer:
         self.dataset = dataset
 
     def __repr__(self) -> str:
-        return f"Trainer(\n  optimizer={self.optimizer},\n  dataset={self.dataset}\n)"
+        return f"Trainer(\n  optimizer={self.dataset},\n  dataset={self.optimizer}\n)"
 
 
 @hydra.main(version_base=None, config_path=".", config_name="config")
