@@ -10,7 +10,7 @@ log = logging.getLogger(__name__)
 
 @hydra.main(version_base=None, config_path="conf", config_name="config")
 def my_app(_cfg: DictConfig) -> None:
-    log.info("Info level message")
+    log.debug("Info level message")
 
 
 if __name__ == "__main__":
