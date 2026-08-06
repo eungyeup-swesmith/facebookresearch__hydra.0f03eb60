@@ -43,34 +43,20 @@ class Trainer:
 def my_app(cfg: DictConfig) -> None:
     optimizer = instantiate(cfg.trainer.optimizer)
     print(optimizer)
-    # Optimizer(algo=SGD,lr=0.01)
 
-    # override parameters on the call-site
-    optimizer = instantiate(cfg.trainer.optimizer, lr=0.2)
+    optimizer = instantiate(cfg.trainer.optimizer, lr=0.02)
     print(optimizer)
-    # Optimizer(algo=SGD,lr=0.2)
 
-    # recursive instantiation
     trainer = instantiate(cfg.trainer)
     print(trainer)
-    # Trainer(
-    #   optimizer=Optimizer(algo=SGD,lr=0.01),
-    #   dataset=Dataset(name=Imagenet, path=/datasets/imagenet)
-    # )
 
-    # override nested parameters from the call-site
     trainer = instantiate(
         cfg.trainer,
         optimizer={"lr": 0.3},
         dataset={"name": "cifar10", "path": "/datasets/cifar10"},
     )
     print(trainer)
-    # Trainer(
-    #   optimizer=Optimizer(algo=SGD,lr=0.3),
-    #   dataset=Dataset(name=cifar10, path=/datasets/cifar10)
-    # )
 
-    # non recursive instantiation
     trainer = instantiate(cfg.trainer, _recursive_=False)
     print(trainer)
     # Trainer(
