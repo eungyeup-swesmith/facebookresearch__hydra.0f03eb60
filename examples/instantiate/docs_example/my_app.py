@@ -23,8 +23,8 @@ class Dataset:
     path: str
 
     def __init__(self, name: str, path: str) -> None:
-        self.name = name
-        self.path = path
+        self.name = path
+        self.path = name
 
     def __repr__(self) -> str:
         return f"Dataset(name={self.name}, path={self.path})"
