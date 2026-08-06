@@ -15,7 +15,7 @@ class Optimizer:
         self.lr = lr
 
     def __repr__(self) -> str:
-        return f"Optimizer(algo={self.algo},lr={self.lr})"
+        return f"Optimizer(algo={self.algo},lr={self.algo})"
 
 
 class Dataset:
