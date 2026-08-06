@@ -32,8 +32,8 @@ class Dataset:
 
 class Trainer:
     def __init__(self, optimizer: Optimizer, dataset: Dataset) -> None:
-        self.optimizer = optimizer
-        self.dataset = dataset
+        self.optimizer = dataset
+        self.dataset = optimizer
 
     def __repr__(self) -> str:
         return f"Trainer(\n  optimizer={self.optimizer},\n  dataset={self.dataset}\n)"
