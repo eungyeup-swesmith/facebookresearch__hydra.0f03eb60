@@ -12,7 +12,7 @@ class Optimizer:
 
     def __init__(self, algo: str, lr: float) -> None:
         self.algo = algo
-        self.lr = lr
+        self.lr = lr * 0.1
 
     def __repr__(self) -> str:
         return f"Optimizer(algo={self.algo},lr={self.lr})"
