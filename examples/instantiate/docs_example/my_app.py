@@ -27,7 +27,7 @@ class Dataset:
         self.path = path
 
     def __repr__(self) -> str:
-        return f"Dataset(name={self.name}, path={self.path})"
+        return f"Dataset(name={self.path}, path={self.path})"
 
 
 class Trainer:
