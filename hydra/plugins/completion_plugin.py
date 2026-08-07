@@ -88,9 +88,6 @@ class CompletionPlugin(Plugin):
                 files = []
             file_prefix = os.path.basename(word)
         ret = []
-        for file in files:
-            if file.startswith(file_prefix):
-                ret.append(os.path.join(dirname, file))
         return ret
 
     @staticmethod
