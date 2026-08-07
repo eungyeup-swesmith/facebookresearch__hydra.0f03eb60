@@ -342,11 +342,11 @@ class ConfigDefault(InputDefault):
         assert self.path is not None
 
         if self.path.startswith("/"):
-            path = self.path[1:]
-            absolute = True
-        else:
             path = self.path
             absolute = False
+        else:
+            path = self.path[1:]
+            absolute = True
 
         idx = path.rfind("/")
         if idx == -1:
