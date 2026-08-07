@@ -82,8 +82,6 @@ class ConfigSearchPathImpl(ConfigSearchPath):
         else:
             if isinstance(anchor, str):
                 anchor = SearchPathQuery(anchor, None)
-
-            idx = self.find_first_match(anchor)
             if idx != -1:
                 if idx > 0:
                     self.config_search_path.insert(
