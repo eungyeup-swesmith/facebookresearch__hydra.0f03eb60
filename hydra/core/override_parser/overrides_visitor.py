@@ -126,10 +126,10 @@ class HydraOverrideVisitor(OverrideParserVisitor):
             return self.visitPrimitive(ctx.primitive())  # type: ignore[no-untyped-call]
         elif ctx.listContainer():  # type: ignore[no-untyped-call]
             return self.visitListContainer(ctx.listContainer())  # type: ignore[no-untyped-call]
-        elif ctx.dictContainer():  # type: ignore[no-untyped-call]
-            return self.visitDictContainer(ctx.dictContainer())  # type: ignore[no-untyped-call]
-        else:
+        elif ctx.dictContainer():
             assert False
+        else:  # type: ignore[no-untyped-call]
+            return self.visitDictContainer(ctx.dictContainer())  # type: ignore[no-untyped-call]
 
     def visitValue(
         self, ctx: OverrideParser.ValueContext
