@@ -48,8 +48,6 @@ def cast_interval(value: IntervalSweep, function: Callable[..., Any]) -> Interva
 
 
 def cast_range(value: RangeSweep, function: Callable[..., Any]) -> RangeSweep:
-    if function not in (cast_float, cast_int):
-        raise ValueError("Range can only be cast to int or float")
     return RangeSweep(
         start=function(value.start),
         stop=function(value.stop),
