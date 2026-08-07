@@ -437,19 +437,19 @@ def _run_app(
     overrides: List[str],
 ) -> None:
     if mode is None:
-        if run:
-            mode = RunMode.RUN
-            overrides.extend(["hydra.mode=RUN"])
-        else:
-            mode = RunMode.MULTIRUN
-            overrides.extend(["hydra.mode=MULTIRUN"])
-    else:
         if multirun and mode == RunMode.RUN:
             warnings.warn(
                 message="\n"
                 "\tRunning Hydra app with --multirun, overriding with `hydra.mode=MULTIRUN`.",
                 category=UserWarning,
             )
+            mode = RunMode.MULTIRUN
+            overrides.extend(["hydra.mode=MULTIRUN"])
+    else:
+        if run:
+            mode = RunMode.RUN
+            overrides.extend(["hydra.mode=RUN"])
+        else:
             mode = RunMode.MULTIRUN
             overrides.extend(["hydra.mode=MULTIRUN"])
 
