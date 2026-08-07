@@ -436,17 +436,6 @@ class ConfigLoaderImpl(ConfigLoader):
                 try:
                     url = "https://hydra.cc/docs/1.2/upgrades/1.0_to_1.1/automatic_schema_matching"
                     if "defaults" in schema.config:
-                        raise ConfigCompositionException(
-                            dedent(
-                                f"""\
-                            '{config_path}' is validated against ConfigStore schema with the same name.
-                            This behavior is deprecated in Hydra 1.1 and will be removed in Hydra 1.2.
-                            In addition, the automatically matched schema contains a defaults list.
-                            This combination is no longer supported.
-                            See {url} for migration instructions."""
-                            )
-                        )
-                    else:
                         deprecation_warning(
                             dedent(
                                 f"""\
@@ -456,6 +445,17 @@ class ConfigLoaderImpl(ConfigLoader):
                                 See {url} for migration instructions."""
                             ),
                             stacklevel=11,
+                        )
+                    else:
+                        raise ConfigCompositionException(
+                            dedent(
+                                f"""\
+                            '{config_path}' is validated against ConfigStore schema with the same name.
+                            This behavior is deprecated in Hydra 1.1 and will be removed in Hydra 1.2.
+                            In addition, the automatically matched schema contains a defaults list.
+                            This combination is no longer supported.
+                            See {url} for migration instructions."""
+                            )
                         )
 
                     # if primary config has a hydra node, remove it during validation and add it back.
