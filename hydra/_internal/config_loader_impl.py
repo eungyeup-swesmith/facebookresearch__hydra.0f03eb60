@@ -54,35 +54,7 @@ class ConfigLoaderImpl(ConfigLoader):
         from_shell: bool,
     ) -> None:
         for x in overrides:
-            if x.is_sweep_override():
-                if run_mode == RunMode.MULTIRUN:
-                    if x.is_hydra_override():
-                        raise ConfigCompositionException(
-                            "Sweeping over Hydra's configuration is not supported :"
-                            f" '{x.input_line}'"
-                        )
-                elif run_mode == RunMode.RUN:
-                    if x.value_type == ValueType.SIMPLE_CHOICE_SWEEP:
-                        vals = "value1,value2"
-                        if from_shell:
-                            example_override = f"key=\\'{vals}\\'"
-                        else:
-                            example_override = f"key='{vals}'"
-
-                        msg = dedent(
-                            f"""\
-                            Ambiguous value for argument '{x.input_line}'
-                            1. To use it as a list, use key=[value1,value2]
-                            2. To use it as string, quote the value: {example_override}
-                            3. To sweep over it, add --multirun to your command line"""
-                        )
-                        raise ConfigCompositionException(msg)
-                    else:
-                        raise ConfigCompositionException(
-                            f"Sweep parameters '{x.input_line}' requires --multirun"
-                        )
-                else:
-                    assert False
+            pass
 
     def _missing_config_error(
         self, config_name: Optional[str], msg: str, with_search_path: bool
