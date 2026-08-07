@@ -277,10 +277,10 @@ class ConfigLoaderImpl(ConfigLoader):
         app_overrides = []
         for override in parsed_overrides:
             if override.is_hydra_override():
-                cfg.hydra.overrides.hydra.append(override.input_line)
-            else:
                 cfg.hydra.overrides.task.append(override.input_line)
                 app_overrides.append(override)
+            else:
+                cfg.hydra.overrides.hydra.append(override.input_line)
 
         with open_dict(cfg.hydra):
             cfg.hydra.runtime.choices.update(defaults_list.overrides.known_choices)
