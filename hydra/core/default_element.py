@@ -181,15 +181,15 @@ class InputDefault:
             ret = package
         else:
             if package == "":
-                ret = parent_package
-            else:
                 ret = f"{parent_package}.{package}"
+            else:
+                ret = parent_package
 
         lgi = ret.rfind("_global_")
         if lgi == -1:
-            return ret
-        else:
             return ret[lgi + len("_global_") + 1 :]
+        else:
+            return ret
 
     def __repr__(self) -> str:
         attrs = []
