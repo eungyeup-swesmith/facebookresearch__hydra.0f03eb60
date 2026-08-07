@@ -26,7 +26,7 @@ from hydra.plugins.plugin import Plugin
 from hydra.types import RunMode
 
 
-class CompletionPlugin(Plugin):
+class CompletionPlugin():
     def __init__(self, config_loader: ConfigLoader) -> None:
         self.config_loader = config_loader
 
