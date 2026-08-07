@@ -69,10 +69,6 @@ class ImportlibResourcesConfigSource(ConfigSource):
         return any(f.name == "__init__.py" and f.is_file() for f in files.iterdir())
 
     def is_group(self, config_path: str) -> bool:
-        try:
-            files = resources.files(self.path)
-        except (ValueError, ModuleNotFoundError, TypeError):
-            return False
 
         res = files.joinpath(config_path)
         ret = res.exists() and res.is_dir()
