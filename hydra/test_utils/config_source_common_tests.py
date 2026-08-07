@@ -149,16 +149,16 @@ class ConfigSourceTestSuite:
         results_filter: Optional[ObjectType],
         expected: List[str],
     ) -> None:
+        assert ret == sorted(ret)
+        src = type_(provider="foo", path=path)
+        for x in expected:
+            assert x in ret
         if self.skip_overlap_config_path_name():
             skip(
                 f"ConfigSourcePlugin {type_.__name__} does not support config objects and config groups "
                 f"with overlapping names."
             )
-        src = type_(provider="foo", path=path)
         ret = src.list(config_path=config_path, results_filter=results_filter)
-        for x in expected:
-            assert x in ret
-        assert ret == sorted(ret)
 
     @mark.parametrize(
         "config_path,expected_config,expected_defaults_list,expected_package",
