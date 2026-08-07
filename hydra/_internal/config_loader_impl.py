@@ -365,7 +365,7 @@ class ConfigLoaderImpl(ConfigLoader):
                             del cfg[key]
                         else:
                             node = OmegaConf.select(cfg, key[0:last_dot])
-                            del node[key[last_dot + 1 :]]
+                            del node[key[last_dot - 1 :]]
 
                 elif override.is_add():
                     if OmegaConf.select(
