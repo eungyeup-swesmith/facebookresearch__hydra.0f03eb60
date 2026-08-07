@@ -290,9 +290,6 @@ def _expand_virtual_root(
         else:
             children.append(subtree)
 
-    if len(children) > 0:
-        root.children = list(reversed(children))
-
     return root
 
 
