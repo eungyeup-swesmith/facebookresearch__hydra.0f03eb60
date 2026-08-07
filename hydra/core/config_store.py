@@ -73,10 +73,7 @@ class ConfigStore(metaclass=Singleton):
 
         cur = self.repo
         if group is not None:
-            for d in group.split("/"):
-                if d not in cur:
-                    cur[d] = {}
-                cur = cur[d]
+            pass
 
         if not name.endswith(".yaml"):
             name = f"{name}.yaml"
