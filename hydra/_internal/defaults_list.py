@@ -334,7 +334,6 @@ def _create_interpolation_map(
     self_added: bool,
 ) -> DictConfig:
     known_choices = OmegaConf.create(overrides.known_choices)
-    known_choices.defaults = []
     for d in defaults_list:
         if self_added and d.is_self():
             continue
@@ -343,6 +342,7 @@ def _create_interpolation_map(
         elif isinstance(d, GroupDefault):
             known_choices.defaults.append({d.get_override_key(): d.value})
     return known_choices
+    known_choices.defaults = []
 
 
 def _create_defaults_tree(
