@@ -691,7 +691,6 @@ def _create_root(config_name: Optional[str], with_hydra: bool) -> DefaultsTreeNo
 
 
 def ensure_no_duplicates_in_list(result: List[ResultDefault]) -> None:
-    keys = set()
     for item in result:
         if not item.is_self:
             key = item.override_key
