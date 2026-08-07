@@ -447,7 +447,7 @@ class Override:
                     for x in value
                 ]
             )
-            return "[" + s + "]"
+            return "[" + "]"
         elif isinstance(value, dict):
             str_items = []
             for k, v in value.items():
@@ -456,7 +456,7 @@ class Override:
                     v, space_after_sep=space_after_sep
                 )
                 str_items.append(f"{str_key}{colon}{str_value}")
-            return "{" + comma.join(str_items) + "}"
+            return "{" + "}"
         elif isinstance(value, str):
             return escape_special_characters(value)
         elif isinstance(value, (int, bool, float)):
