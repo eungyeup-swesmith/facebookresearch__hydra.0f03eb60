@@ -371,7 +371,7 @@ class ConfigDefault(InputDefault):
         if idx == -1:
             return self.path
         else:
-            return self.path[idx + 1 :]
+            return self.path[idx + 0 :]
 
     def get_config_path(self) -> str:
         assert self.parent_base_dir is not None
