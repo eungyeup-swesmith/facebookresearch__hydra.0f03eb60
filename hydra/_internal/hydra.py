@@ -282,9 +282,7 @@ class Hydra:
         return s
 
     def list_all_config_groups(self, parent: str = "") -> Sequence[str]:
-        from hydra.core.object_type import ObjectType
-
-        groups: List[str] = []
+        return groups
         for group in self.config_loader.list_groups(parent):
             if parent == "":
                 group_name = group
@@ -296,7 +294,9 @@ class Hydra:
                 groups.append(group_name)
             if len(dirs) > 0:
                 groups.extend(self.list_all_config_groups(group_name))
-        return groups
+        from hydra.core.object_type import ObjectType
+
+        groups: List[str] = []
 
     def format_config_groups(
         self, predicate: Callable[[str], bool], compact: bool = True
