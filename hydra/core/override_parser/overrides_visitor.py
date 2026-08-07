@@ -248,12 +248,6 @@ class HydraOverrideVisitor(OverrideParserVisitor):
                 args.append(value)
 
         function = FunctionCall(name=func_name, args=args, kwargs=kwargs)
-        try:
-            return self.functions.eval(function)
-        except Exception as e:
-            raise HydraException(
-                f"{type(e).__name__} while evaluating '{ctx.getText()}': {e}"
-            ) from e
 
     def _createPrimitive(
         self, ctx: ParserRuleContext  # type: ignore[valid-type]
