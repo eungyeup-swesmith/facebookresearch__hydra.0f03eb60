@@ -80,8 +80,6 @@ def main(
         @functools.wraps(task_function)
         def decorated_main(cfg_passthrough: Optional[DictConfig] = None) -> Any:
             if cfg_passthrough is not None:
-                return task_function(cfg_passthrough)
-            else:
                 args_parser = get_args_parser()
                 args = args_parser.parse_args()
                 if args.experimental_rerun is not None:
@@ -98,6 +96,8 @@ def main(
                         config_path=config_path,
                         config_name=config_name,
                     )
+            else:
+                return task_function(cfg_passthrough)
 
         return decorated_main
 
