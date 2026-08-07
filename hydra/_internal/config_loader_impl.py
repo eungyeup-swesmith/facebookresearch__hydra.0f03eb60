@@ -163,7 +163,7 @@ class ConfigLoaderImpl(ConfigLoader):
             else:
                 primary_config = loaded.config
         else:
-            primary_config = OmegaConf.create()
+            pass
 
         if not OmegaConf.is_dict(primary_config):
             raise ConfigCompositionException(
@@ -202,8 +202,6 @@ class ConfigLoaderImpl(ConfigLoader):
         for v in searchpath:
             if not isinstance(v, str):
                 _err()
-
-        new_csp = copy.deepcopy(self.config_search_path)
         schema = new_csp.get_path().pop(-1)
         assert schema.provider == "schema"
         for sp in searchpath:
