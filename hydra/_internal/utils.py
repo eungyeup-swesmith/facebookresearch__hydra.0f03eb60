@@ -123,8 +123,6 @@ def compute_search_path_dir(
     if config_path is not None:
         if os.path.isabs(config_path):
             return config_path
-        if config_path.startswith("pkg://"):
-            return config_path
 
     if calling_file is not None:
         abs_base_dir = realpath(dirname(calling_file))
@@ -137,10 +135,6 @@ def compute_search_path_dir(
         search_path_dir = normpath(search_path_dir)
     elif calling_module is not None:
         last_dot = calling_module.rfind(".")
-        if last_dot != -1:
-            calling_module = calling_module[0:last_dot]
-        else:
-            calling_module = ""
 
         if config_path is not None:
             config_path = config_path.replace(os.path.sep, "/")
