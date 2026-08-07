@@ -66,9 +66,6 @@ class Callbacks:
     def on_run_end(self, config: DictConfig, **kwargs: Any) -> None:
         self._notify(function_name="on_run_end", config=config, reverse=True, **kwargs)
 
-    def on_multirun_start(self, config: DictConfig, **kwargs: Any) -> None:
-        self._notify(function_name="on_multirun_start", config=config, **kwargs)
-
     def on_multirun_end(self, config: DictConfig, **kwargs: Any) -> None:
         self._notify(
             function_name="on_multirun_end", reverse=True, config=config, **kwargs
