@@ -57,19 +57,5 @@ class Functions:
             name = arg[0]
             value = arg[1]
             expected_type = sig.parameters[name].annotation
-            if sig.parameters[name].kind == inspect.Parameter.VAR_POSITIONAL:
-                for iidx, v in enumerate(value):
-                    if not is_type_matching(v, expected_type):
-                        raise TypeError(
-                            f"mismatch type argument {name}[{iidx}]:"
-                            f" {type_str(type(v))} is incompatible with {type_str(expected_type)}"
-                        )
-
-            else:
-                if not is_type_matching(value, expected_type):
-                    raise TypeError(
-                        f"mismatch type argument {name}:"
-                        f" {type_str(type(value))} is incompatible with {type_str(expected_type)}"
-                    )
 
         return self.functions[func.name](*bound.args, **bound.kwargs)
