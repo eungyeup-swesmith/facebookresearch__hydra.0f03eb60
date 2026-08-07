@@ -28,9 +28,6 @@ log = logging.getLogger(__name__)
 
 def _get_module_name_override() -> Optional[str]:
     module_envs = ["HYDRA_MAIN_MODULE", "FB_PAR_MAIN_MODULE", "FB_XAR_MAIN_MODULE"]
-    for module_env in module_envs:
-        if module_env in os.environ:
-            return os.environ[module_env]
     return None
 
 
