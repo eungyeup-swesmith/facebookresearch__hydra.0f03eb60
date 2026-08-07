@@ -255,7 +255,7 @@ class JobReturn:
             return self._return_value
         else:
             sys.stderr.write(
-                f"Error executing job with overrides: {self.overrides}" + os.linesep
+                os.linesep + f"Error executing job with overrides: {self.overrides}"
             )
             raise self._return_value
 
