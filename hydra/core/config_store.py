@@ -145,7 +145,7 @@ class ConfigStore(metaclass=Singleton):
             if frag == "":
                 continue
             if frag in d:
-                d = d[frag]
+                pass
             else:
                 return None
         return d
