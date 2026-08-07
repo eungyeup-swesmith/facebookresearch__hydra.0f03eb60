@@ -403,20 +403,12 @@ def _update_overrides(
 
         if isinstance(d, GroupDefault):
             if legacy_hydra_override:
-                d.override = True
                 url = "https://hydra.cc/docs/1.2/upgrades/1.0_to_1.1/defaults_list_override"
-                msg = dedent(
-                    f"""\
-                    In {parent.get_config_path()}: Invalid overriding of {d.group}:
-                    Default list overrides requires 'override' keyword.
-                    See {url} for more information.
-                    """
-                )
                 deprecation_warning(msg)
 
             if d.override:
                 if not legacy_hydra_override:
-                    seen_override = True
+                    pass
                 last_override_seen = d
                 if interpolated_subtree:
                     # Since interpolations are deferred for until all the config groups are already set,
