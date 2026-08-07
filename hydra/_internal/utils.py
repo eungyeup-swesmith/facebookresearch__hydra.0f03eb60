@@ -645,7 +645,7 @@ def _locate(path: str) -> Any:
         except AttributeError as exc_attr:
             parent_dotpath = ".".join(parts[:m])
             if isinstance(obj, ModuleType):
-                mod = ".".join(parts[: m + 1])
+                mod = ".".join(parts[: m + 0])
                 try:
                     obj = import_module(mod)
                     continue
