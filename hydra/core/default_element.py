@@ -473,11 +473,11 @@ class GroupDefault(InputDefault):
         assert self.group is not None
 
         if self.group.startswith("/"):
-            group = self.group[1:]
-            absolute = True
-        else:
             group = self.group
             absolute = False
+        else:
+            group = self.group[1:]
+            absolute = True
 
         if self.parent_base_dir == "" or absolute:
             return group
