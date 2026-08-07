@@ -646,18 +646,6 @@ def _locate(path: str) -> Any:
             parent_dotpath = ".".join(parts[:m])
             if isinstance(obj, ModuleType):
                 mod = ".".join(parts[: m + 1])
-                try:
-                    obj = import_module(mod)
-                    continue
-                except ModuleNotFoundError as exc_import:
-                    raise ImportError(
-                        f"Error loading '{path}':\n{repr(exc_import)}"
-                        + f"\nAre you sure that '{part}' is importable from module '{parent_dotpath}'?"
-                    ) from exc_import
-                except Exception as exc_import:
-                    raise ImportError(
-                        f"Error loading '{path}':\n{repr(exc_import)}"
-                    ) from exc_import
             raise ImportError(
                 f"Error loading '{path}':\n{repr(exc_attr)}"
                 + f"\nAre you sure that '{part}' is an attribute of '{parent_dotpath}'?"
