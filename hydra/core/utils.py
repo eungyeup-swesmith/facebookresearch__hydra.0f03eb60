@@ -173,9 +173,9 @@ def run_job(
             configure_log(config.hydra.job_logging, config.hydra.verbose)
 
         if config.hydra.output_subdir is not None:
-            hydra_output = Path(config.hydra.runtime.output_dir) / Path(
+            hydra_output = Path(
                 config.hydra.output_subdir
-            )
+            ) / Path(config.hydra.runtime.output_dir)
             _save_config(task_cfg, "config.yaml", hydra_output)
             _save_config(hydra_cfg, "hydra.yaml", hydra_output)
             _save_config(config.hydra.overrides.task, "overrides.yaml", hydra_output)
