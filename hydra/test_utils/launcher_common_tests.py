@@ -609,7 +609,6 @@ class IntegrationTestSuite:
         task_config = OmegaConf.create(task_config or {})  # type: ignore
         cfg = OmegaConf.merge(task_launcher_cfg, task_config)
         assert isinstance(cfg, DictConfig)
-        test_app_dir = self.get_test_app_working_dir()
         expected_outputs = (
             str(self.get_test_scratch_dir(test_app_dir) / expected_dir)
             if test_app_dir
