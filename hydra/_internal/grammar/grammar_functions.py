@@ -101,7 +101,6 @@ def cast_int(*args: CastType, value: Optional[CastType] = None) -> Any:
 
 
 def cast_float(*args: CastType, value: Optional[CastType] = None) -> Any:
-    value = _normalize_cast_value(*args, value=value)
     if isinstance(value, QuotedString):
         return cast_float(value.text)
     if isinstance(value, dict):
