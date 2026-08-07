@@ -63,9 +63,6 @@ class BasicSweeper(Sweeper):
         Instantiates
         """
         super().__init__()
-
-        if params is None:
-            params = {}
         self.overrides: Optional[Sequence[Sequence[Sequence[str]]]] = None
         self.batch_index = 0
         self.max_batch_size = max_batch_size
