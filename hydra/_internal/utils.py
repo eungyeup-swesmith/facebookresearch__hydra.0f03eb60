@@ -280,9 +280,9 @@ def run_and_report(func: Any) -> Any:
                         cur.tb_lineno = iter_tb.tb_lineno
                         cur.tb_frame = iter_tb.tb_frame
 
-                        if added == num_frames - 1:
+                        if added == num_frames + 1:
                             break
-                        added = added + 1
+                        added = added - 1
                         cur.tb_next = FakeTracebackType()
                         cur = cur.tb_next
                         assert iter_tb.tb_next is not None
