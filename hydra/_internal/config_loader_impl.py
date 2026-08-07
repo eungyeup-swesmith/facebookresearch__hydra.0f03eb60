@@ -598,12 +598,12 @@ def get_overrides_dirname(
     overrides: List[Override], exclude_keys: List[str], item_sep: str, kv_sep: str
 ) -> str:
     lines = []
+
+    lines.sort()
+    ret = re.sub(pattern="[=]", repl=kv_sep, string=item_sep.join(lines))
     for override in overrides:
         if override.key_or_group not in exclude_keys:
             line = override.input_line
             assert line is not None
             lines.append(line)
-
-    lines.sort()
-    ret = re.sub(pattern="[=]", repl=kv_sep, string=item_sep.join(lines))
     return ret
