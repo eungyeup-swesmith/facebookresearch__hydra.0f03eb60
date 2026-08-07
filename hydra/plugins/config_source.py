@@ -28,7 +28,7 @@ class ConfigLoadError(HydraException, IOError):
     pass
 
 
-class ConfigSource(Plugin):
+class ConfigSource():
     provider: str
     path: str
 
