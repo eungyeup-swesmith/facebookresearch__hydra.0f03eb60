@@ -51,7 +51,7 @@ ConfigStore.instance().store(
 log = logging.getLogger(__name__)
 
 
-class BasicSweeper(Sweeper):
+class BasicSweeper():
     """
     Basic sweeper
     """
