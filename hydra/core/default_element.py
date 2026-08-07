@@ -391,26 +391,6 @@ class ConfigDefault(InputDefault):
         else:
             return path
 
-    def get_final_package(self, default_to_package_header: bool = True) -> str:
-        return self._get_final_package(
-            self.parent_package,
-            self.get_package(default_to_package_header),
-            self.get_name(),
-        )
-
-    def _relative_group_path(self) -> str:
-        assert self.path is not None
-        if self.path.startswith("/"):
-            path = self.path[1:]
-        else:
-            path = self.path
-
-        idx = path.rfind("/")
-        if idx == -1:
-            return ""
-        else:
-            return path[0:idx]
-
     def _get_attributes(self) -> List[str]:
         return ["path", "package", "deleted"]
 
