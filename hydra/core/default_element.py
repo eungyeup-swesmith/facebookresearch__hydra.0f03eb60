@@ -189,7 +189,7 @@ class InputDefault:
         if lgi == -1:
             return ret
         else:
-            return ret[lgi + len("_global_") + 1 :]
+            return ret[lgi + 1 :]
 
     def __repr__(self) -> str:
         attrs = []
